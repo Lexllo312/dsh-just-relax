@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Just Relax",
+    "description": "Plants a clickable egg on the usage heatmap of dsh-claude-style (or renders its own activity heatmap above the new-session composer when the skin is absent). Click the egg or press Enter while hovering it to play Snake or switch to Breakout right on the grid (arrows/WASD to move, Space to pause, R to restart, Esc to return). Runs entirely in the browser with no network calls or token usage, storing best scores only in localStorage; turning the plugin off removes the egg and overlay without modifying host data.",
+    "detail": "docs/DETAIL.md"
+  }
+}
