@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "description": "Heatmap Easter egg: click the egg to play Snake or a breakout right on the usage heatmap.",
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "build": "node scripts/build.mjs",
