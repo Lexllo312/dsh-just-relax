@@ -93,4 +93,15 @@ describe('DeepSeek Harness dsh-v0.2.2-rc.5 package compliance', () => {
     assert.match(bundle, /window\.__ModuleLoader__\.load\(\{\s*id:\s*["']dsh-just-relax["']/);
     assert.equal(/require\(["']node:/.test(bundle), false, 'browser client bundle must never import node:*');
   });
+
+  it('declares valid relative screenshot paths in screenshots.json for dsh-market', () => {
+    const list = JSON.parse(readUtf8('screenshots.json')) as unknown;
+    assert.ok(Array.isArray(list) && list.length >= 1 && list.length <= 8);
+    for (const rel of list) {
+      assert.equal(typeof rel, 'string');
+      assert.equal(rel.startsWith('/'), false, 'screenshot path must be relative');
+      assert.equal(rel.includes('..'), false, 'screenshot path must stay inside repo');
+      assert.ok(fs.existsSync(path.join(ROOT, rel)), `screenshot file must exist: ${rel}`);
+    }
+  });
 });

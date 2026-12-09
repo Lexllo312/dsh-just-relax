@@ -2,6 +2,12 @@
 
 DeepSeek Harness (`dsh-v0.2.2-rc.5`) 首页热力图彩蛋插件：点击热力图右上角的小蛋，即可直接在热力图网格上玩 **贪吃蛇（Snake）** 或 **打砖块（Breakout）**，休息片刻再继续干活。
 
+## 效果预览
+
+| 小蛋彩蛋入口 | 贪吃蛇（Snake） | 打砖块（Breakout） |
+| :---: | :---: | :---: |
+| ![悬停小蛋彩蛋](assets/screenshot-1-egg.png) | ![贪吃蛇游戏画面](assets/screenshot-2-snake.png) | ![打砖块游戏画面](assets/screenshot-3-breakout.png) |
+
 ## 特性概览
 
 - **双模式自适应**：
@@ -57,6 +63,8 @@ dsh-just-relax/
 ├── client.js                # esbuild 生成的 DSH 客户端产物（勿手改）
 ├── cordis.patch.yml         # Cordis 插件挂载声明
 ├── icon.svg                 # 36x36 插件图标（符合 v0.2.2-rc.5 SVG 规范）
+├── assets/                  # 插件市场卡片图标与实机截图
+├── screenshots.json         # dsh-market 插件市场详情截图清单
 ├── locale/                  # 插件元数据中英文词典（en.json / zh.json）
 ├── docs/                    # 插件管理器详情页（DETAIL.md / DETAIL.zh.md / preview.svg）
 ├── scripts/build.mjs        # esbuild -> window.__ModuleLoader__.load 打包脚本
