@@ -21,7 +21,7 @@ const result = await esbuild.build({
   format: 'cjs',
   platform: 'browser',
   target: ['es2022'],
-  external: ['react'],
+  external: ['react', 'react/jsx-runtime'],
   charset: 'utf8',
   legalComments: 'none',
 });

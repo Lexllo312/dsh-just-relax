@@ -27,10 +27,12 @@ export function apply(ctx: DshClientContext): void {
 
   const getLocale = (): string => {
     try {
-      if (ctx.locale && typeof ctx.locale.getLocale === 'function') {
-        const snap = ctx.locale.getLocale();
-        if (snap && typeof snap.active === 'string' && snap.active) return snap.active;
-      }
+      const snap = ctx.locale && typeof ctx.locale.getLocale === 'function'
+        ? ctx.locale.getLocale()
+        : ctx.locale && typeof ctx.locale.getSnapshot === 'function'
+          ? ctx.locale.getSnapshot()
+          : null;
+      if (snap && typeof snap.active === 'string' && snap.active) return snap.active;
     } catch {
       /* fall back to browser locale */
     }

@@ -1,5 +1,5 @@
 /**
- * input: React types, DeepSeek Harness dsh-v0.2.2-rc.5 client runtime contracts
+ * input: React types, DeepSeek Harness dsh-v0.3.0-rc.1 client runtime contracts
  * output: shared interfaces for games, HUD, heatmap, skin controller, and DSH Context
  * pos: single source of TypeScript contracts for src/client/*
  * (Sync this header and src/client/ARCHITECTURE.md when types change.)
@@ -80,7 +80,7 @@ export interface SkinOverlayController {
 
 export type TranslateFallback = (key: string, fallback: string) => string;
 
-/* ---- DeepSeek Harness dsh-v0.2.2-rc.5 Client Contracts ---- */
+/* ---- DeepSeek Harness dsh-v0.3.0-rc.1 Client Contracts ---- */
 
 export interface DshSessionSummary {
   readonly id?: string;
@@ -113,6 +113,9 @@ export interface DockSlotProps {
   readonly session?: DshSessionSnapshot;
   readonly useSession?: SnapshotSelectorHook<DshSessionSnapshot>;
   readonly useSessions?: SnapshotSelectorHook<DshSessionListState>;
+  readonly useTheme?: () => unknown;
+  readonly useMobile?: () => boolean;
+  readonly useMediaQuery?: (query: string) => boolean;
   readonly t?: (key: string, params?: Record<string, unknown>) => string;
 }
 
@@ -127,6 +130,7 @@ export interface DshLocaleRuntime {
   register(ns: string, locale: string, dict: Record<string, string>): () => void;
   bind(ns: string): (key: string, params?: Record<string, unknown>) => string;
   getLocale?(): { readonly active: string };
+  getSnapshot?(): { readonly active: string };
   subscribe?(fn: () => void): () => void;
 }
 

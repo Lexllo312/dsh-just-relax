@@ -1,6 +1,6 @@
 /**
  * input: package.json, index.js, cordis.patch.yml, locale/*.json, icon.svg, docs/DETAIL*.md, docs/preview.svg
- * output: compliance tests enforcing DeepSeek Harness dsh-v0.2.2-rc.5 manifest, i18n, and artwork rules
+ * output: compliance tests enforcing DeepSeek Harness dsh-v0.3.0-rc.1 manifest, i18n, and artwork rules
  * pos: package & specification regression suite under tests/
  * (Sync this header and tests/ARCHITECTURE.md when DSH target contracts change.)
  */
@@ -17,15 +17,18 @@ function readUtf8(relPath: string): string {
   return fs.readFileSync(path.join(ROOT, relPath), 'utf8');
 }
 
-describe('DeepSeek Harness dsh-v0.2.2-rc.5 package compliance', () => {
-  it('declares valid package.json exports, files, scripts, zero runtime dependencies, and dsh metadata', () => {
+describe('DeepSeek Harness dsh-v0.3.0-rc.1 package compliance', () => {
+  it('declares valid package.json exports, files, scripts, engines, React 19 peer, zero runtime dependencies, and dsh metadata', () => {
     const pkg = JSON.parse(readUtf8('package.json')) as {
       name: string;
       type: string;
+      engines?: { node?: string; dsh?: string };
+      peerDependencies?: Record<string, string>;
       dependencies?: Record<string, string>;
       exports: Record<string, string>;
       files: string[];
       dsh: {
+        manifestVersion?: number;
         client: { platform: string; immediately: boolean; inject: string[] };
         bundle: { patch: string };
       };
@@ -33,6 +36,9 @@ describe('DeepSeek Harness dsh-v0.2.2-rc.5 package compliance', () => {
 
     assert.equal(pkg.name, 'dsh-just-relax');
     assert.equal(pkg.type, 'module');
+    assert.equal(pkg.engines?.node, '^24.22.3 || >=26.13.1');
+    assert.equal(pkg.engines?.dsh, '^0.3.0-rc.1');
+    assert.equal(pkg.peerDependencies?.react, '^19.3.1');
     assert.equal(pkg.dependencies, undefined, 'runtime plugin package must keep zero runtime dependencies');
     assert.equal(pkg.exports['.'], './index.js');
     assert.equal(pkg.exports['./client'], './client.js');
@@ -43,9 +49,11 @@ describe('DeepSeek Harness dsh-v0.2.2-rc.5 package compliance', () => {
     assert.ok(pkg.files.includes('client.js'));
     assert.ok(pkg.files.includes('docs'), 'files must ship docs/ for Plugin Manager detail preview');
     assert.ok(pkg.files.includes('icon.svg'));
+    assert.equal(pkg.dsh.manifestVersion, 1);
     assert.equal(pkg.dsh.client.platform, 'web');
     assert.equal(typeof pkg.dsh.client.immediately, 'boolean');
     assert.ok(pkg.dsh.client.inject.includes('@deepseek-ai/dsh-client-ui-conversation'));
+    assert.ok(pkg.dsh.client.inject.includes('@deepseek-ai/dsh-client-locale'));
     assert.ok(fs.existsSync(path.join(ROOT, pkg.dsh.bundle.patch)));
     assert.match(readUtf8(pkg.dsh.bundle.patch), /name:\s*['"]dsh-just-relax['"]/);
   });
