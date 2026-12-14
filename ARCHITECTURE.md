@@ -1,6 +1,6 @@
 # Architecture
 
-本文档记录 `dsh-just-relax` 的模块职责、DeepSeek Harness `dsh-v0.3.0-rc.1` 宿主契约、核心状态机与边界回归清单。
+本文档记录 `dsh-just-relax` 的模块职责、DeepSeek Harness `dsh-v0.3.0-rc.2` 宿主契约、核心状态机与边界回归清单。
 
 ## 模块职责总览
 
@@ -18,11 +18,11 @@
 | [src/client/dock-card.ts](src/client/dock-card.ts) | 无皮肤场景下挂载于 `conversation.input.dock` 的 React 回退热力图与游戏容器组件。 |
 | [src/client/skin-overlay.ts](src/client/skin-overlay.ts) | `dsh-claude-style` 热力图探测与叠层管理器（预览卡片排除、`column-flow` 测量、`zoom` 对齐、失活回收与重挂恢复）。 |
 | [scripts/build.mjs](scripts/build.mjs) | 使用 `esbuild` 将 `src/client/index.ts` 打包为 `window.__ModuleLoader__.load({ id: 'dsh-just-relax', factory })` 格式的 `client.js`。 |
-| [tests/](tests/ARCHITECTURE.md) | 覆盖 Snake、Breakout、Heatmap、打包集成生命周期与 DSH `v0.3.0-rc.1` 清单合规的自动化测试。 |
+| [tests/](tests/ARCHITECTURE.md) | 覆盖 Snake、Breakout、Heatmap、打包集成生命周期与 DSH `v0.3.0-rc.2` 清单合规的自动化测试。 |
 
-## 宿主契约（DeepSeek Harness `dsh-v0.3.0-rc.1`）
+## 宿主契约（DeepSeek Harness `dsh-v0.3.0-rc.2`）
 
-1. **模块加载与 React 19 契约**：`exports["./client"] -> ./client.js` 必须调用 `window.__ModuleLoader__.load({ id: 'dsh-just-relax', factory(require) { ... } })`，保持 `react` / `react/jsx-runtime` 为外部依赖（对齐宿主 React `^19.3.1` 模块表）且 `factory` 无顶层副作用；清单声明 `engines.node: "^24.22.3 || >=26.13.1"`、`engines.dsh: "^0.3.0-rc.1"` 与 `dsh.manifestVersion: 1`。
+1. **模块加载与 React 19 契约**：`exports["./client"] -> ./client.js` 必须调用 `window.__ModuleLoader__.load({ id: 'dsh-just-relax', factory(require) { ... } })`，保持 `react` / `react/jsx-runtime` 为外部依赖（对齐宿主 React `^19.3.1` 模块表）且 `factory` 无顶层副作用；清单声明 `engines.node: "^24.22.3 || >=26.13.1"`、`engines.dsh: "^0.3.0-rc.2"` 与 `dsh.manifestVersion: 1`。
 2. **槽位与钩子契约**：
    - 挂载点：`conversation.input.dock`（同时覆盖空白首页与会话输入栏，组件内根据 `session.blank` 仅在空白页显示回退热力图）。
    - 声明 `locale: 'just-relax'` 以自动注入版本追踪的 `t` 翻译函数。
