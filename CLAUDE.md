@@ -4,7 +4,7 @@
 
 ## 技术栈与目标版本
 
-- **宿主契约**：DeepSeek Harness `dsh-v0.3.0-rc.2`（Web 客户端插件，React 19.3 运行时，兼容 `dsh-claude-style` 首页热力图）
+- **宿主契约**：DeepSeek Harness `dsh-v0.3.0-rc.4`（Web 客户端插件，React 19.3 运行时，兼容 `dsh-claude-style` 首页热力图）
 - **开发工具链**：TypeScript 7（严格模式）+ `esbuild`（打包为单文件 `client.js`）+ Node.js 原生 `node:test`
 - **运行时约束**：**零运行时 `dependencies`**，仅外部依赖宿主注入的 `react`、`slots` 与 `locale`
 

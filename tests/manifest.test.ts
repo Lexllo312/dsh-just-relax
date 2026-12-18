@@ -1,6 +1,6 @@
 /**
  * input: package.json, index.js, cordis.patch.yml, locale/*.json, icon.svg, docs/DETAIL*.md, docs/preview.svg
- * output: compliance tests enforcing DeepSeek Harness dsh-v0.3.0-rc.2 manifest, i18n, and artwork rules
+ * output: compliance tests enforcing DeepSeek Harness dsh-v0.3.0-rc.4 manifest, i18n, and artwork rules
  * pos: package & specification regression suite under tests/
  * (Sync this header and tests/ARCHITECTURE.md when DSH target contracts change.)
  */
@@ -17,7 +17,7 @@ function readUtf8(relPath: string): string {
   return fs.readFileSync(path.join(ROOT, relPath), 'utf8');
 }
 
-describe('DeepSeek Harness dsh-v0.3.0-rc.2 package compliance', () => {
+describe('DeepSeek Harness dsh-v0.3.0-rc.4 package compliance', () => {
   it('declares valid package.json exports, files, scripts, engines, React 19 peer, zero runtime dependencies, and dsh metadata', () => {
     const pkg = JSON.parse(readUtf8('package.json')) as {
       name: string;
@@ -37,7 +37,7 @@ describe('DeepSeek Harness dsh-v0.3.0-rc.2 package compliance', () => {
     assert.equal(pkg.name, 'dsh-just-relax');
     assert.equal(pkg.type, 'module');
     assert.equal(pkg.engines?.node, '^24.22.3 || >=26.13.1');
-    assert.equal(pkg.engines?.dsh, '^0.3.0-rc.2');
+    assert.equal(pkg.engines?.dsh, '^0.3.0-rc.4');
     assert.equal(pkg.peerDependencies?.react, '^19.3.1');
     assert.equal(pkg.dependencies, undefined, 'runtime plugin package must keep zero runtime dependencies');
     assert.equal(pkg.exports['.'], './index.js');

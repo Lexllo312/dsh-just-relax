@@ -1,6 +1,6 @@
 # dsh-just-relax
 
-DeepSeek Harness (`dsh-v0.3.0-rc.2`) 首页热力图彩蛋插件：点击热力图右上角的小蛋，即可直接在热力图网格上玩 **贪吃蛇（Snake）** 或 **打砖块（Breakout）**，休息片刻再继续干活。
+DeepSeek Harness (`dsh-v0.3.0-rc.4`) 首页热力图彩蛋插件：点击热力图右上角的小蛋，即可直接在热力图网格上玩 **贪吃蛇（Snake）** 或 **打砖块（Breakout）**，休息片刻再继续干活。
 
 ## 效果预览
 
@@ -16,7 +16,7 @@ DeepSeek Harness (`dsh-v0.3.0-rc.2`) 首页热力图彩蛋插件：点击热力�
 - **双内置小游戏**：
   - **贪吃蛇**：穿墙边界、按住方向加速、随得分渐进提速、防反向自撞、本地最高分持久化。
   - **打砖块**：逐面精确碰撞反弹、生命值与关卡递增、暂停锁定挡板、暗色模式高对比度足球精灵。
-- **DeepSeek Harness `dsh-v0.3.0-rc.2` 深度对齐**：
+- **DeepSeek Harness `dsh-v0.3.0-rc.4` 深度对齐**：
   - 适配 React 19 客户端运行时、原子注册中英文词典并实时跟随语言切换（兼容 `getLocale` / `getSnapshot`）、跟随明暗主题实时更新画布背景、遵守 macOS 桌面窗口拖拽隔离属性、符合插件详情页与图标 SVG 规范。
 
 ## 5 分钟上手
@@ -43,7 +43,7 @@ pnpm run test       # node --test tests/*.test.ts
 
 ### 在 DeepSeek Harness 中加载
 
-根目录已预构建 `client.js` 与 `index.js`，可直接将本目录作为本地插件导入 DeepSeek Harness（`dsh-v0.3.0-rc.2` 或更高兼容版本）。发布或本地更新源码后请先执行 `pnpm run build` 刷新 `client.js`。
+根目录已预构建 `client.js` 与 `index.js`，可直接将本目录作为本地插件导入 DeepSeek Harness（`dsh-v0.3.0-rc.4` 或更高兼容版本）。发布或本地更新源码后请先执行 `pnpm run build` 刷新 `client.js`。
 
 ## 游戏操控
 
@@ -77,7 +77,7 @@ dsh-just-relax/
 
 ## 给 AI 的项目上下文
 
-- **项目定位**：面向 DeepSeek Harness `dsh-v0.3.0-rc.2` 的纯 Web 彩蛋插件，零运行时依赖。
+- **项目定位**：面向 DeepSeek Harness `dsh-v0.3.0-rc.4` 的纯 Web 彩蛋插件，零运行时依赖。
 - **核心入口**：源码入口在 [src/client/index.ts](src/client/index.ts)，打包脚本在 [scripts/build.mjs](scripts/build.mjs)，最终产物为根目录 `client.js`。
 - **关键契约**：阅读 [CLAUDE.md](CLAUDE.md) 了解严禁事项，阅读 [ARCHITECTURE.md](ARCHITECTURE.md) 了解模块边界、DSH 宿主接口和回归检查项。
 - **修改验证**：每次改完代码必须运行 `pnpm run check`，确认类型检查、构建产物及全部测试通过。
