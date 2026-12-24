@@ -1,5 +1,5 @@
 /**
- * input: React types, DeepSeek Harness dsh-v0.3.0-rc.4 client runtime contracts
+ * input: React types, DeepSeek Harness dsh-v0.3.0-rc.5 client runtime contracts
  * output: shared interfaces for games, HUD, heatmap, skin controller, and DSH Context
  * pos: single source of TypeScript contracts for src/client/*
  * (Sync this header and src/client/ARCHITECTURE.md when types change.)
@@ -80,7 +80,7 @@ export interface SkinOverlayController {
 
 export type TranslateFallback = (key: string, fallback: string) => string;
 
-/* ---- DeepSeek Harness dsh-v0.3.0-rc.4 Client Contracts ---- */
+/* ---- DeepSeek Harness dsh-v0.3.0-rc.5 Client Contracts ---- */
 
 export interface DshSessionSummary {
   readonly id?: string;
